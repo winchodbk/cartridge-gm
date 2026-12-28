@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "apodoEquipo": {
+      "home": {
+        "title": "Team nicknames",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create nickname",
+        "createOrEditLabel": "Create or edit nickname",
+        "notFound": "No team nicknames yet"
+      },
+      "created": "Nickname created with identifier {{ param }}",
+      "updated": "Nickname updated with identifier {{ param }}",
+      "deleted": "Nickname deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete nickname {{ id }}?"
+      },
+      "detail": {
+        "title": "Nickname"
+      },
+      "id": "ID",
+      "nombre": "Name",
+      "activo": "Active"
+    }
+  }
+}

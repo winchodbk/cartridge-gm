@@ -1,0 +1,96 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (arquetipoJugador) {
+      <div>
+        <h2 data-cy="arquetipoJugadorDetailsHeading">
+          <span jhiTranslate="cartridgeGmApp.arquetipoJugador.detail.title">Arquetipo Jugador</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.posicion">Posicion</span></dt>
+          <dd>
+            <span jhiTranslate="{{ 'cartridgeGmApp.Posicion.' + arquetipoJugador.posicion }}">{{ arquetipoJugador.posicion }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.nombreEs">Nombre Es</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.nombreEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.nombreEn">Nombre En</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.nombreEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoAparicion">Peso Aparicion</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoAparicion }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.alturaMinCm">Altura Min Cm</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.alturaMinCm }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.alturaMaxCm">Altura Max Cm</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.alturaMaxCm }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoMinKg">Peso Min Kg</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoMinKg }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoMaxKg">Peso Max Kg</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoMaxKg }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoTiroExt">Peso Tiro Ext</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoTiroExt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoTiroInt">Peso Tiro Int</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoTiroInt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoPase">Peso Pase</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoPase }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoDefensa">Peso Defensa</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoDefensa }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoRebote">Peso Rebote</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoRebote }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoFisico">Peso Fisico</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.pesoFisico }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.arquetipoJugador.activo">Activo</span></dt>
+          <dd>
+            <span>{{ arquetipoJugador.activo }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/arquetipo-jugador', arquetipoJugador.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

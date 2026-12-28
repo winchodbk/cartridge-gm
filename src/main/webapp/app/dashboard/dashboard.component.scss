@@ -1,0 +1,78 @@
+.cabecera {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin-bottom: 0.25rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: var(--gm-suave);
+  }
+}
+
+section {
+  margin-bottom: 1.75rem;
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.875rem;
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--gm-borde);
+  border-radius: 0.5rem;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
+
+  &:hover {
+    border-color: var(--bs-primary);
+    box-shadow: 0 3px 0 0 var(--bs-primary);
+  }
+}
+
+.icono {
+  flex: none;
+  color: var(--bs-primary);
+  font-size: 1.35rem;
+}
+
+.texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  display: block;
+  font-weight: 600;
+}
+
+.descripcion {
+  display: block;
+  color: var(--gm-suave);
+  font-size: 0.85rem;
+}
+
+.total {
+  flex: none;
+  color: var(--gm-suave);
+  font-variant-numeric: tabular-nums;
+}

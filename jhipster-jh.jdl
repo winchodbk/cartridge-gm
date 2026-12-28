@@ -1,0 +1,115 @@
+enum Conferencia {
+  ESTE,
+  OESTE
+}
+
+enum Posicion {
+  PG,
+  SG,
+  SF,
+  PF,
+  C
+}
+
+entity Ciudad {
+  nombre String required,
+  abreviatura String required unique minlength(2) maxlength(5),
+  conferencia Conferencia required,
+  activa Boolean
+}
+
+entity ApodoEquipo {
+  nombre String required unique,
+  activo Boolean
+}
+
+entity Nombre {
+  valor String required unique,
+  activo Boolean
+}
+
+entity Apellido {
+  valor String required unique,
+  activo Boolean
+}
+
+entity ArquetipoJugador {
+  codigo String required unique,
+  posicion Posicion required,
+  nombreEs String required,
+  nombreEn String required,
+  pesoAparicion Integer min(1) max(100) required,
+  alturaMinCm Integer min(170) max(235) required,
+  alturaMaxCm Integer min(170) max(235) required,
+  pesoMinKg Integer min(65) max(160) required,
+  pesoMaxKg Integer min(65) max(160) required,
+  pesoTiroExt Integer min(1) max(100) required,
+  pesoTiroInt Integer min(1) max(100) required,
+  pesoPase Integer min(1) max(100) required,
+  pesoDefensa Integer min(1) max(100) required,
+  pesoRebote Integer min(1) max(100) required,
+  pesoFisico Integer min(1) max(100) required,
+  activo Boolean
+}
+
+entity PresetLiga {
+  codigo String required unique,
+  nombreEs String required,
+  nombreEn String required,
+  numEquipos Integer min(4) max(40) required,
+  tamanoPlantilla Integer min(8) max(18) required,
+  limiteEstrellas Integer min(20) max(500) required,
+  rondasDraft Integer min(1) max(10) required,
+  rookiesExtra Integer min(0) max(100),
+  minJugadoresPlantilla Integer min(5) max(18),
+  maxAnosContrato Integer min(1) max(10),
+  diasMercado Integer min(1) max(30),
+  nombreCopaEs String maxlength(50),
+  nombreCopaEn String maxlength(50),
+  plazasCopa Integer min(2) max(4),
+  plazasPlayoffs Integer min(2) max(8),
+  mejorDePlayoffs Integer min(1) max(7),
+  ajusteNivelJugadores Integer min(-20) max(20),
+  ajusteNivelRookies Integer min(-20) max(20),
+  mediaPrimeraEstrella Integer min(50) max(90),
+  mediaPorEstrella Integer min(1) max(15),
+  edadFinProgresion Integer min(18) max(40),
+  edadInicioDeclive Integer min(20) max(45),
+  edadMinRetiro Integer min(25) max(50),
+  factorRetiro Double min(0) max(5),
+  exponenteAnotacion Double min(1) max(6),
+  esDefecto Boolean
+}
+
+entity Lesion {
+  codigo String required unique,
+  nombreEs String required,
+  nombreEn String required,
+  probabilidad Double min(0) max(1) required,
+  duracionMinJornadas Integer min(1) max(60) required,
+  duracionMaxJornadas Integer min(1) max(60) required,
+  penalizacionRating Integer min(0) max(30) required,
+  activo Boolean
+}
+
+entity EstiloJuego {
+  codigo String required unique,
+  nombreEs String required,
+  nombreEn String required,
+  descripcionEs String required maxlength(500),
+  descripcionEn String required maxlength(500),
+  ritmo Double min(0.5) max(2) required,
+  multiplicadorDefensa Double min(0.5) max(2) required,
+  pesoAtaqueTiroExt Integer min(0) max(100) required,
+  pesoAtaqueTiroInt Integer min(0) max(100) required,
+  pesoAtaquePase Integer min(0) max(100) required,
+  pesoAtaqueRebote Integer min(0) max(100) required,
+  pesoPuntosTiroExt Integer min(0) max(100) required,
+  pesoPuntosTiroInt Integer min(0) max(100) required,
+  activo Boolean
+}
+
+paginate Ciudad, ApodoEquipo, Nombre, Apellido, ArquetipoJugador, PresetLiga, Lesion, EstiloJuego with pagination
+dto * with mapstruct
+service * with serviceClass
+filter Ciudad, ApodoEquipo, Nombre, Apellido, ArquetipoJugador, PresetLiga, Lesion, EstiloJuego

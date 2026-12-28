@@ -1,0 +1,25 @@
+{
+  "annotations": {
+    "changelogDate": "20261210134948"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "entityTableName": "apodo_equipo",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "ApodoEquipo",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

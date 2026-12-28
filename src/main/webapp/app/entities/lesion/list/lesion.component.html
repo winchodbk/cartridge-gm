@@ -1,0 +1,163 @@
+<div>
+  <h2 id="page-heading" data-cy="LesionHeading">
+    <span jhiTranslate="cartridgeGmApp.lesion.home.title">Lesions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.lesion.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-lesion"
+        [routerLink]="['/lesion/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.lesion.home.createLabel">Crear nuevo Lesion</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <jhi-filter [filters]="filters"></jhi-filter>
+
+  @if (lesions?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="cartridgeGmApp.lesion.home.notFound">Ningún Lesions encontrado</span>
+    </div>
+  }
+
+  @if (lesions && lesions.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.codigo">Codigo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreEs">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.nombreEs">Nombre Es</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreEn">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.nombreEn">Nombre En</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="probabilidad">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.probabilidad">Probabilidad</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="duracionMinJornadas">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.duracionMinJornadas">Duracion Min Jornadas</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="duracionMaxJornadas">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.duracionMaxJornadas">Duracion Max Jornadas</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="penalizacionRating">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.penalizacionRating">Penalizacion Rating</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.lesion.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lesion of lesions; track trackId) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/lesion', lesion.id, 'view']">{{ lesion.id }}</a>
+              </td>
+              <td>{{ lesion.codigo }}</td>
+              <td>{{ lesion.nombreEs }}</td>
+              <td>{{ lesion.nombreEn }}</td>
+              <td>{{ lesion.probabilidad }}</td>
+              <td>{{ lesion.duracionMinJornadas }}</td>
+              <td>{{ lesion.duracionMaxJornadas }}</td>
+              <td>{{ lesion.penalizacionRating }}</td>
+              <td>{{ lesion.activo }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/lesion', lesion.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/lesion', lesion.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(lesion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (lesions && lesions.length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

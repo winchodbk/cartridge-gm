@@ -1,0 +1,12 @@
+{
+  "cartridgeGmApp": {
+    "Posicion": {
+      "null": "",
+      "PG": "Point guard",
+      "SG": "Shooting guard",
+      "SF": "Small forward",
+      "PF": "Power forward",
+      "C": "Center"
+    }
+  }
+}

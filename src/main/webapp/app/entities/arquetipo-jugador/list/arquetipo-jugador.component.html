@@ -1,0 +1,195 @@
+<div>
+  <h2 id="page-heading" data-cy="ArquetipoJugadorHeading">
+    <span jhiTranslate="cartridgeGmApp.arquetipoJugador.home.title">Arquetipo Jugadors</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.arquetipoJugador.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-arquetipo-jugador"
+        [routerLink]="['/arquetipo-jugador/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.arquetipoJugador.home.createLabel">Crear nuevo Arquetipo Jugador</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <jhi-filter [filters]="filters"></jhi-filter>
+
+  @if (arquetipoJugadors?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="cartridgeGmApp.arquetipoJugador.home.notFound">Ningún Arquetipo Jugadors encontrado</span>
+    </div>
+  }
+
+  @if (arquetipoJugadors && arquetipoJugadors.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.codigo">Codigo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="posicion">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.posicion">Posicion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreEs">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.nombreEs">Nombre Es</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoAparicion">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoAparicion">Peso Aparicion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoTiroExt">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoTiroExt">Peso Tiro Ext</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoTiroInt">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoTiroInt">Peso Tiro Int</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoPase">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoPase">Peso Pase</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoDefensa">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoDefensa">Peso Defensa</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoRebote">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoRebote">Peso Rebote</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoFisico">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.pesoFisico">Peso Fisico</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.arquetipoJugador.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (arquetipoJugador of arquetipoJugadors; track trackId) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/arquetipo-jugador', arquetipoJugador.id, 'view']">{{ arquetipoJugador.id }}</a>
+              </td>
+              <td>{{ arquetipoJugador.codigo }}</td>
+              <td jhiTranslate="{{ 'cartridgeGmApp.Posicion.' + arquetipoJugador.posicion }}">{{ arquetipoJugador.posicion }}</td>
+              <td>{{ arquetipoJugador.nombreEs }}</td>
+              <td>{{ arquetipoJugador.pesoAparicion }}</td>
+              <td>{{ arquetipoJugador.pesoTiroExt }}</td>
+              <td>{{ arquetipoJugador.pesoTiroInt }}</td>
+              <td>{{ arquetipoJugador.pesoPase }}</td>
+              <td>{{ arquetipoJugador.pesoDefensa }}</td>
+              <td>{{ arquetipoJugador.pesoRebote }}</td>
+              <td>{{ arquetipoJugador.pesoFisico }}</td>
+              <td>{{ arquetipoJugador.activo }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/arquetipo-jugador', arquetipoJugador.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/arquetipo-jugador', arquetipoJugador.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(arquetipoJugador)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (arquetipoJugadors && arquetipoJugadors.length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

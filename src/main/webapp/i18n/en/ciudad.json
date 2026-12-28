@@ -1,0 +1,27 @@
+{
+  "cartridgeGmApp": {
+    "ciudad": {
+      "home": {
+        "title": "Cities",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create city",
+        "createOrEditLabel": "Create or edit city",
+        "notFound": "No cities yet"
+      },
+      "created": "City created with identifier {{ param }}",
+      "updated": "City updated with identifier {{ param }}",
+      "deleted": "City deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete city {{ id }}?"
+      },
+      "detail": {
+        "title": "City"
+      },
+      "id": "ID",
+      "nombre": "Name",
+      "abreviatura": "Abbreviation",
+      "conferencia": "Conference",
+      "activa": "Active"
+    }
+  }
+}

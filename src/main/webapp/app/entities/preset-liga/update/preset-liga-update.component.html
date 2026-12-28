@@ -1,0 +1,853 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-preset-liga-heading"
+        data-cy="PresetLigaCreateUpdateHeading"
+        jhiTranslate="cartridgeGmApp.presetLiga.home.createOrEditLabel"
+      >
+        Crear o editar Preset Liga
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.codigo" for="field_codigo">Codigo</label>
+          <input type="text" class="form-control" name="codigo" id="field_codigo" data-cy="codigo" formControlName="codigo" />
+          @if (editForm.get('codigo')!.invalid && (editForm.get('codigo')!.dirty || editForm.get('codigo')!.touched)) {
+            <div>
+              @if (editForm.get('codigo')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.nombreEs" for="field_nombreEs">Nombre Es</label>
+          <input type="text" class="form-control" name="nombreEs" id="field_nombreEs" data-cy="nombreEs" formControlName="nombreEs" />
+          @if (editForm.get('nombreEs')!.invalid && (editForm.get('nombreEs')!.dirty || editForm.get('nombreEs')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEs')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.nombreEn" for="field_nombreEn">Nombre En</label>
+          <input type="text" class="form-control" name="nombreEn" id="field_nombreEn" data-cy="nombreEn" formControlName="nombreEn" />
+          @if (editForm.get('nombreEn')!.invalid && (editForm.get('nombreEn')!.dirty || editForm.get('nombreEn')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEn')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.numEquipos" for="field_numEquipos">Num Equipos</label>
+          <input
+            type="number"
+            class="form-control"
+            name="numEquipos"
+            id="field_numEquipos"
+            data-cy="numEquipos"
+            formControlName="numEquipos"
+          />
+          @if (editForm.get('numEquipos')!.invalid && (editForm.get('numEquipos')!.dirty || editForm.get('numEquipos')!.touched)) {
+            <div>
+              @if (editForm.get('numEquipos')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('numEquipos')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 4 }"
+                  >Este campo debe ser mayor que 4.</small
+                >
+              }
+              @if (editForm.get('numEquipos')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 40 }"
+                  >Este campo no puede ser mayor que 40.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('numEquipos')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.tamanoPlantilla" for="field_tamanoPlantilla"
+            >Tamano Plantilla</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="tamanoPlantilla"
+            id="field_tamanoPlantilla"
+            data-cy="tamanoPlantilla"
+            formControlName="tamanoPlantilla"
+          />
+          @if (
+            editForm.get('tamanoPlantilla')!.invalid && (editForm.get('tamanoPlantilla')!.dirty || editForm.get('tamanoPlantilla')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('tamanoPlantilla')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('tamanoPlantilla')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 8 }"
+                  >Este campo debe ser mayor que 8.</small
+                >
+              }
+              @if (editForm.get('tamanoPlantilla')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 18 }"
+                  >Este campo no puede ser mayor que 18.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('tamanoPlantilla')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.limiteEstrellas" for="field_limiteEstrellas"
+            >Limite Estrellas</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="limiteEstrellas"
+            id="field_limiteEstrellas"
+            data-cy="limiteEstrellas"
+            formControlName="limiteEstrellas"
+          />
+          @if (
+            editForm.get('limiteEstrellas')!.invalid && (editForm.get('limiteEstrellas')!.dirty || editForm.get('limiteEstrellas')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('limiteEstrellas')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('limiteEstrellas')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 20 }"
+                  >Este campo debe ser mayor que 20.</small
+                >
+              }
+              @if (editForm.get('limiteEstrellas')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 500 }"
+                  >Este campo no puede ser mayor que 500.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('limiteEstrellas')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.rondasDraft" for="field_rondasDraft">Rondas Draft</label>
+          <input
+            type="number"
+            class="form-control"
+            name="rondasDraft"
+            id="field_rondasDraft"
+            data-cy="rondasDraft"
+            formControlName="rondasDraft"
+          />
+          @if (editForm.get('rondasDraft')!.invalid && (editForm.get('rondasDraft')!.dirty || editForm.get('rondasDraft')!.touched)) {
+            <div>
+              @if (editForm.get('rondasDraft')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('rondasDraft')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('rondasDraft')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 10 }"
+                  >Este campo no puede ser mayor que 10.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('rondasDraft')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <h3 class="seccion-form" jhiTranslate="cartridgeGmApp.presetLiga.seccion.plantilla"></h3>
+        <p class="text-muted" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.opcional"></p>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.rookiesExtra" for="field_rookiesExtra">Rookies Extra</label>
+          <input
+            type="number"
+            class="form-control"
+            name="rookiesExtra"
+            id="field_rookiesExtra"
+            data-cy="rookiesExtra"
+            formControlName="rookiesExtra"
+          />
+          @if (editForm.get('rookiesExtra')!.invalid && (editForm.get('rookiesExtra')!.dirty || editForm.get('rookiesExtra')!.touched)) {
+            <div>
+              @if (editForm.get('rookiesExtra')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('rookiesExtra')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('rookiesExtra')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.minJugadoresPlantilla" for="field_minJugadoresPlantilla"
+            >Min Jugadores Plantilla</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="minJugadoresPlantilla"
+            id="field_minJugadoresPlantilla"
+            data-cy="minJugadoresPlantilla"
+            formControlName="minJugadoresPlantilla"
+          />
+          @if (
+            editForm.get('minJugadoresPlantilla')!.invalid &&
+            (editForm.get('minJugadoresPlantilla')!.dirty || editForm.get('minJugadoresPlantilla')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('minJugadoresPlantilla')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 5 }"
+                  >Este campo debe ser mayor que 5.</small
+                >
+              }
+              @if (editForm.get('minJugadoresPlantilla')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 18 }"
+                  >Este campo no puede ser mayor que 18.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('minJugadoresPlantilla')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.maxAnosContrato" for="field_maxAnosContrato"
+            >Max Anos Contrato</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="maxAnosContrato"
+            id="field_maxAnosContrato"
+            data-cy="maxAnosContrato"
+            formControlName="maxAnosContrato"
+          />
+          @if (
+            editForm.get('maxAnosContrato')!.invalid && (editForm.get('maxAnosContrato')!.dirty || editForm.get('maxAnosContrato')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('maxAnosContrato')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('maxAnosContrato')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 10 }"
+                  >Este campo no puede ser mayor que 10.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('maxAnosContrato')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.diasMercado" for="field_diasMercado">Dias Mercado</label>
+          <input
+            type="number"
+            class="form-control"
+            name="diasMercado"
+            id="field_diasMercado"
+            data-cy="diasMercado"
+            formControlName="diasMercado"
+          />
+          @if (editForm.get('diasMercado')!.invalid && (editForm.get('diasMercado')!.dirty || editForm.get('diasMercado')!.touched)) {
+            <div>
+              @if (editForm.get('diasMercado')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('diasMercado')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 30 }"
+                  >Este campo no puede ser mayor que 30.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('diasMercado')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <h3 class="seccion-form" jhiTranslate="cartridgeGmApp.presetLiga.seccion.torneos"></h3>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.nombreCopaEs" for="field_nombreCopaEs">Nombre Copa Es</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nombreCopaEs"
+            id="field_nombreCopaEs"
+            data-cy="nombreCopaEs"
+            formControlName="nombreCopaEs"
+          />
+          @if (editForm.get('nombreCopaEs')!.invalid && (editForm.get('nombreCopaEs')!.dirty || editForm.get('nombreCopaEs')!.touched)) {
+            <div>
+              @if (editForm.get('nombreCopaEs')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: 50 }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.nombreCopaEn" for="field_nombreCopaEn">Nombre Copa En</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nombreCopaEn"
+            id="field_nombreCopaEn"
+            data-cy="nombreCopaEn"
+            formControlName="nombreCopaEn"
+          />
+          @if (editForm.get('nombreCopaEn')!.invalid && (editForm.get('nombreCopaEn')!.dirty || editForm.get('nombreCopaEn')!.touched)) {
+            <div>
+              @if (editForm.get('nombreCopaEn')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: 50 }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.plazasCopa" for="field_plazasCopa">Plazas Copa</label>
+          <select class="form-select" name="plazasCopa" id="field_plazasCopa" data-cy="plazasCopa" formControlName="plazasCopa">
+            <option [ngValue]="null" jhiTranslate="cartridgeGmApp.presetLiga.porDefecto"></option>
+            <option [ngValue]="2">2</option>
+            <option [ngValue]="4">4</option>
+          </select>
+          @if (editForm.get('plazasCopa')!.invalid && (editForm.get('plazasCopa')!.dirty || editForm.get('plazasCopa')!.touched)) {
+            <div>
+              @if (editForm.get('plazasCopa')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 2 }"
+                  >Este campo debe ser mayor que 2.</small
+                >
+              }
+              @if (editForm.get('plazasCopa')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 4 }"
+                  >Este campo no puede ser mayor que 4.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('plazasCopa')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.plazasPlayoffs" for="field_plazasPlayoffs"
+            >Plazas Playoffs</label
+          >
+          <select
+            class="form-select"
+            name="plazasPlayoffs"
+            id="field_plazasPlayoffs"
+            data-cy="plazasPlayoffs"
+            formControlName="plazasPlayoffs"
+          >
+            <option [ngValue]="null" jhiTranslate="cartridgeGmApp.presetLiga.porDefecto"></option>
+            <option [ngValue]="2">2</option>
+            <option [ngValue]="4">4</option>
+            <option [ngValue]="8">8</option>
+          </select>
+          @if (
+            editForm.get('plazasPlayoffs')!.invalid && (editForm.get('plazasPlayoffs')!.dirty || editForm.get('plazasPlayoffs')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('plazasPlayoffs')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 2 }"
+                  >Este campo debe ser mayor que 2.</small
+                >
+              }
+              @if (editForm.get('plazasPlayoffs')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 8 }"
+                  >Este campo no puede ser mayor que 8.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('plazasPlayoffs')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.mejorDePlayoffs" for="field_mejorDePlayoffs"
+            >Mejor De Playoffs</label
+          >
+          <select
+            class="form-select"
+            name="mejorDePlayoffs"
+            id="field_mejorDePlayoffs"
+            data-cy="mejorDePlayoffs"
+            formControlName="mejorDePlayoffs"
+          >
+            <option [ngValue]="null" jhiTranslate="cartridgeGmApp.presetLiga.porDefecto"></option>
+            <option [ngValue]="1">1</option>
+            <option [ngValue]="3">3</option>
+            <option [ngValue]="5">5</option>
+            <option [ngValue]="7">7</option>
+          </select>
+          @if (
+            editForm.get('mejorDePlayoffs')!.invalid && (editForm.get('mejorDePlayoffs')!.dirty || editForm.get('mejorDePlayoffs')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('mejorDePlayoffs')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('mejorDePlayoffs')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 7 }"
+                  >Este campo no puede ser mayor que 7.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('mejorDePlayoffs')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <h3 class="seccion-form" jhiTranslate="cartridgeGmApp.presetLiga.seccion.equilibrio"></h3>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.ajusteNivelJugadores" for="field_ajusteNivelJugadores"
+            >Ajuste Nivel Jugadores</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="ajusteNivelJugadores"
+            id="field_ajusteNivelJugadores"
+            data-cy="ajusteNivelJugadores"
+            formControlName="ajusteNivelJugadores"
+          />
+          <small class="form-text" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.ajusteNivelJugadores"></small>
+          @if (
+            editForm.get('ajusteNivelJugadores')!.invalid &&
+            (editForm.get('ajusteNivelJugadores')!.dirty || editForm.get('ajusteNivelJugadores')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('ajusteNivelJugadores')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: -20 }"
+                  >Este campo debe ser mayor que -20.</small
+                >
+              }
+              @if (editForm.get('ajusteNivelJugadores')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 20 }"
+                  >Este campo no puede ser mayor que 20.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('ajusteNivelJugadores')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.ajusteNivelRookies" for="field_ajusteNivelRookies"
+            >Ajuste Nivel Rookies</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="ajusteNivelRookies"
+            id="field_ajusteNivelRookies"
+            data-cy="ajusteNivelRookies"
+            formControlName="ajusteNivelRookies"
+          />
+          <small class="form-text" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.ajusteNivelRookies"></small>
+          @if (
+            editForm.get('ajusteNivelRookies')!.invalid &&
+            (editForm.get('ajusteNivelRookies')!.dirty || editForm.get('ajusteNivelRookies')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('ajusteNivelRookies')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: -20 }"
+                  >Este campo debe ser mayor que -20.</small
+                >
+              }
+              @if (editForm.get('ajusteNivelRookies')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 20 }"
+                  >Este campo no puede ser mayor que 20.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('ajusteNivelRookies')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.mediaPrimeraEstrella" for="field_mediaPrimeraEstrella"
+            >Media Primera Estrella</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="mediaPrimeraEstrella"
+            id="field_mediaPrimeraEstrella"
+            data-cy="mediaPrimeraEstrella"
+            formControlName="mediaPrimeraEstrella"
+          />
+          @if (
+            editForm.get('mediaPrimeraEstrella')!.invalid &&
+            (editForm.get('mediaPrimeraEstrella')!.dirty || editForm.get('mediaPrimeraEstrella')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('mediaPrimeraEstrella')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 50 }"
+                  >Este campo debe ser mayor que 50.</small
+                >
+              }
+              @if (editForm.get('mediaPrimeraEstrella')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 90 }"
+                  >Este campo no puede ser mayor que 90.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('mediaPrimeraEstrella')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.mediaPorEstrella" for="field_mediaPorEstrella"
+            >Media Por Estrella</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="mediaPorEstrella"
+            id="field_mediaPorEstrella"
+            data-cy="mediaPorEstrella"
+            formControlName="mediaPorEstrella"
+          />
+          <small class="form-text" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.mediaPorEstrella"></small>
+          @if (
+            editForm.get('mediaPorEstrella')!.invalid &&
+            (editForm.get('mediaPorEstrella')!.dirty || editForm.get('mediaPorEstrella')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('mediaPorEstrella')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('mediaPorEstrella')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 15 }"
+                  >Este campo no puede ser mayor que 15.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('mediaPorEstrella')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.edadFinProgresion" for="field_edadFinProgresion"
+            >Edad Fin Progresion</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="edadFinProgresion"
+            id="field_edadFinProgresion"
+            data-cy="edadFinProgresion"
+            formControlName="edadFinProgresion"
+          />
+          @if (
+            editForm.get('edadFinProgresion')!.invalid &&
+            (editForm.get('edadFinProgresion')!.dirty || editForm.get('edadFinProgresion')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('edadFinProgresion')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 18 }"
+                  >Este campo debe ser mayor que 18.</small
+                >
+              }
+              @if (editForm.get('edadFinProgresion')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 40 }"
+                  >Este campo no puede ser mayor que 40.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('edadFinProgresion')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.edadInicioDeclive" for="field_edadInicioDeclive"
+            >Edad Inicio Declive</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="edadInicioDeclive"
+            id="field_edadInicioDeclive"
+            data-cy="edadInicioDeclive"
+            formControlName="edadInicioDeclive"
+          />
+          @if (
+            editForm.get('edadInicioDeclive')!.invalid &&
+            (editForm.get('edadInicioDeclive')!.dirty || editForm.get('edadInicioDeclive')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('edadInicioDeclive')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 20 }"
+                  >Este campo debe ser mayor que 20.</small
+                >
+              }
+              @if (editForm.get('edadInicioDeclive')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 45 }"
+                  >Este campo no puede ser mayor que 45.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('edadInicioDeclive')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.edadMinRetiro" for="field_edadMinRetiro">Edad Min Retiro</label>
+          <input
+            type="number"
+            class="form-control"
+            name="edadMinRetiro"
+            id="field_edadMinRetiro"
+            data-cy="edadMinRetiro"
+            formControlName="edadMinRetiro"
+          />
+          @if (editForm.get('edadMinRetiro')!.invalid && (editForm.get('edadMinRetiro')!.dirty || editForm.get('edadMinRetiro')!.touched)) {
+            <div>
+              @if (editForm.get('edadMinRetiro')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 25 }"
+                  >Este campo debe ser mayor que 25.</small
+                >
+              }
+              @if (editForm.get('edadMinRetiro')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 50 }"
+                  >Este campo no puede ser mayor que 50.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('edadMinRetiro')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.factorRetiro" for="field_factorRetiro">Factor Retiro</label>
+          <input
+            type="number"
+            class="form-control"
+            name="factorRetiro"
+            id="field_factorRetiro"
+            data-cy="factorRetiro"
+            formControlName="factorRetiro"
+          />
+          <small class="form-text" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.factorRetiro"></small>
+          @if (editForm.get('factorRetiro')!.invalid && (editForm.get('factorRetiro')!.dirty || editForm.get('factorRetiro')!.touched)) {
+            <div>
+              @if (editForm.get('factorRetiro')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('factorRetiro')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 5 }"
+                  >Este campo no puede ser mayor que 5.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('factorRetiro')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.exponenteAnotacion" for="field_exponenteAnotacion"
+            >Exponente Anotacion</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="exponenteAnotacion"
+            id="field_exponenteAnotacion"
+            data-cy="exponenteAnotacion"
+            formControlName="exponenteAnotacion"
+          />
+          <small class="form-text" jhiTranslate="cartridgeGmApp.presetLiga.ayuda.exponenteAnotacion"></small>
+          @if (
+            editForm.get('exponenteAnotacion')!.invalid &&
+            (editForm.get('exponenteAnotacion')!.dirty || editForm.get('exponenteAnotacion')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('exponenteAnotacion')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('exponenteAnotacion')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 6 }"
+                  >Este campo no puede ser mayor que 6.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('exponenteAnotacion')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.presetLiga.esDefecto" for="field_esDefecto">Es Defecto</label>
+          <input type="checkbox" class="form-check" name="esDefecto" id="field_esDefecto" data-cy="esDefecto" formControlName="esDefecto" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

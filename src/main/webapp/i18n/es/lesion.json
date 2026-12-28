@@ -1,0 +1,31 @@
+{
+  "cartridgeGmApp": {
+    "lesion": {
+      "home": {
+        "title": "Lesiones",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear lesión",
+        "createOrEditLabel": "Crear o editar lesión",
+        "notFound": "Todavía no hay lesiones"
+      },
+      "created": "Lesión: creada con el identificador {{ param }}",
+      "updated": "Lesión: guardada con el identificador {{ param }}",
+      "deleted": "Lesión: eliminada con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar lesión {{ id }}?"
+      },
+      "detail": {
+        "title": "Lesión"
+      },
+      "id": "ID",
+      "codigo": "Código",
+      "nombreEs": "Nombre (español)",
+      "nombreEn": "Nombre (inglés)",
+      "probabilidad": "Probabilidad por partido (0 a 1)",
+      "duracionMinJornadas": "Duración mínima (jornadas)",
+      "duracionMaxJornadas": "Duración máxima (jornadas)",
+      "penalizacionRating": "Penalización de media",
+      "activo": "Activo"
+    }
+  }
+}

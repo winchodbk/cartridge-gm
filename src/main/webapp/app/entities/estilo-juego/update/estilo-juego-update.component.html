@@ -1,0 +1,433 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-estilo-juego-heading"
+        data-cy="EstiloJuegoCreateUpdateHeading"
+        jhiTranslate="cartridgeGmApp.estiloJuego.home.createOrEditLabel"
+      >
+        Crear o editar Estilo Juego
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.codigo" for="field_codigo">Codigo</label>
+          <input type="text" class="form-control" name="codigo" id="field_codigo" data-cy="codigo" formControlName="codigo" />
+          @if (editForm.get('codigo')!.invalid && (editForm.get('codigo')!.dirty || editForm.get('codigo')!.touched)) {
+            <div>
+              @if (editForm.get('codigo')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.nombreEs" for="field_nombreEs">Nombre Es</label>
+          <input type="text" class="form-control" name="nombreEs" id="field_nombreEs" data-cy="nombreEs" formControlName="nombreEs" />
+          @if (editForm.get('nombreEs')!.invalid && (editForm.get('nombreEs')!.dirty || editForm.get('nombreEs')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEs')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.nombreEn" for="field_nombreEn">Nombre En</label>
+          <input type="text" class="form-control" name="nombreEn" id="field_nombreEn" data-cy="nombreEn" formControlName="nombreEn" />
+          @if (editForm.get('nombreEn')!.invalid && (editForm.get('nombreEn')!.dirty || editForm.get('nombreEn')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEn')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.descripcionEs" for="field_descripcionEs">Descripcion Es</label>
+          <input
+            type="text"
+            class="form-control"
+            name="descripcionEs"
+            id="field_descripcionEs"
+            data-cy="descripcionEs"
+            formControlName="descripcionEs"
+          />
+          @if (editForm.get('descripcionEs')!.invalid && (editForm.get('descripcionEs')!.dirty || editForm.get('descripcionEs')!.touched)) {
+            <div>
+              @if (editForm.get('descripcionEs')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('descripcionEs')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: 500 }"
+                  >Este campo no puede superar más de 500 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.descripcionEn" for="field_descripcionEn">Descripcion En</label>
+          <input
+            type="text"
+            class="form-control"
+            name="descripcionEn"
+            id="field_descripcionEn"
+            data-cy="descripcionEn"
+            formControlName="descripcionEn"
+          />
+          @if (editForm.get('descripcionEn')!.invalid && (editForm.get('descripcionEn')!.dirty || editForm.get('descripcionEn')!.touched)) {
+            <div>
+              @if (editForm.get('descripcionEn')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('descripcionEn')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: 500 }"
+                  >Este campo no puede superar más de 500 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.ritmo" for="field_ritmo">Ritmo</label>
+          <input type="number" class="form-control" name="ritmo" id="field_ritmo" data-cy="ritmo" formControlName="ritmo" />
+          @if (editForm.get('ritmo')!.invalid && (editForm.get('ritmo')!.dirty || editForm.get('ritmo')!.touched)) {
+            <div>
+              @if (editForm.get('ritmo')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('ritmo')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0.5 }"
+                  >Este campo debe ser mayor que 0.5.</small
+                >
+              }
+              @if (editForm.get('ritmo')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 2 }"
+                  >Este campo no puede ser mayor que 2.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('ritmo')?.errors?.number" jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.multiplicadorDefensa" for="field_multiplicadorDefensa"
+            >Multiplicador Defensa</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="multiplicadorDefensa"
+            id="field_multiplicadorDefensa"
+            data-cy="multiplicadorDefensa"
+            formControlName="multiplicadorDefensa"
+          />
+          @if (
+            editForm.get('multiplicadorDefensa')!.invalid &&
+            (editForm.get('multiplicadorDefensa')!.dirty || editForm.get('multiplicadorDefensa')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('multiplicadorDefensa')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('multiplicadorDefensa')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0.5 }"
+                  >Este campo debe ser mayor que 0.5.</small
+                >
+              }
+              @if (editForm.get('multiplicadorDefensa')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 2 }"
+                  >Este campo no puede ser mayor que 2.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('multiplicadorDefensa')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueTiroExt" for="field_pesoAtaqueTiroExt"
+            >Peso Ataque Tiro Ext</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoAtaqueTiroExt"
+            id="field_pesoAtaqueTiroExt"
+            data-cy="pesoAtaqueTiroExt"
+            formControlName="pesoAtaqueTiroExt"
+          />
+          @if (
+            editForm.get('pesoAtaqueTiroExt')!.invalid &&
+            (editForm.get('pesoAtaqueTiroExt')!.dirty || editForm.get('pesoAtaqueTiroExt')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoAtaqueTiroExt')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoAtaqueTiroExt')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoAtaqueTiroExt')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoAtaqueTiroExt')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueTiroInt" for="field_pesoAtaqueTiroInt"
+            >Peso Ataque Tiro Int</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoAtaqueTiroInt"
+            id="field_pesoAtaqueTiroInt"
+            data-cy="pesoAtaqueTiroInt"
+            formControlName="pesoAtaqueTiroInt"
+          />
+          @if (
+            editForm.get('pesoAtaqueTiroInt')!.invalid &&
+            (editForm.get('pesoAtaqueTiroInt')!.dirty || editForm.get('pesoAtaqueTiroInt')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoAtaqueTiroInt')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoAtaqueTiroInt')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoAtaqueTiroInt')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoAtaqueTiroInt')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaquePase" for="field_pesoAtaquePase"
+            >Peso Ataque Pase</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoAtaquePase"
+            id="field_pesoAtaquePase"
+            data-cy="pesoAtaquePase"
+            formControlName="pesoAtaquePase"
+          />
+          @if (
+            editForm.get('pesoAtaquePase')!.invalid && (editForm.get('pesoAtaquePase')!.dirty || editForm.get('pesoAtaquePase')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoAtaquePase')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoAtaquePase')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoAtaquePase')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoAtaquePase')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueRebote" for="field_pesoAtaqueRebote"
+            >Peso Ataque Rebote</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoAtaqueRebote"
+            id="field_pesoAtaqueRebote"
+            data-cy="pesoAtaqueRebote"
+            formControlName="pesoAtaqueRebote"
+          />
+          @if (
+            editForm.get('pesoAtaqueRebote')!.invalid &&
+            (editForm.get('pesoAtaqueRebote')!.dirty || editForm.get('pesoAtaqueRebote')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoAtaqueRebote')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoAtaqueRebote')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoAtaqueRebote')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoAtaqueRebote')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoPuntosTiroExt" for="field_pesoPuntosTiroExt"
+            >Peso Puntos Tiro Ext</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoPuntosTiroExt"
+            id="field_pesoPuntosTiroExt"
+            data-cy="pesoPuntosTiroExt"
+            formControlName="pesoPuntosTiroExt"
+          />
+          @if (
+            editForm.get('pesoPuntosTiroExt')!.invalid &&
+            (editForm.get('pesoPuntosTiroExt')!.dirty || editForm.get('pesoPuntosTiroExt')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoPuntosTiroExt')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoPuntosTiroExt')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoPuntosTiroExt')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoPuntosTiroExt')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.pesoPuntosTiroInt" for="field_pesoPuntosTiroInt"
+            >Peso Puntos Tiro Int</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="pesoPuntosTiroInt"
+            id="field_pesoPuntosTiroInt"
+            data-cy="pesoPuntosTiroInt"
+            formControlName="pesoPuntosTiroInt"
+          />
+          @if (
+            editForm.get('pesoPuntosTiroInt')!.invalid &&
+            (editForm.get('pesoPuntosTiroInt')!.dirty || editForm.get('pesoPuntosTiroInt')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('pesoPuntosTiroInt')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('pesoPuntosTiroInt')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('pesoPuntosTiroInt')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 100 }"
+                  >Este campo no puede ser mayor que 100.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('pesoPuntosTiroInt')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.estiloJuego.activo" for="field_activo">Activo</label>
+          <input type="checkbox" class="form-check" name="activo" id="field_activo" data-cy="activo" formControlName="activo" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

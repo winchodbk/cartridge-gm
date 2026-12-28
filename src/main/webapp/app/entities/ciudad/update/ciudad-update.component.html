@@ -1,0 +1,99 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-ciudad-heading" data-cy="CiudadCreateUpdateHeading" jhiTranslate="cartridgeGmApp.ciudad.home.createOrEditLabel">
+        Crear o editar Ciudad
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.ciudad.nombre" for="field_nombre">Nombre</label>
+          <input type="text" class="form-control" name="nombre" id="field_nombre" data-cy="nombre" formControlName="nombre" />
+          @if (editForm.get('nombre')!.invalid && (editForm.get('nombre')!.dirty || editForm.get('nombre')!.touched)) {
+            <div>
+              @if (editForm.get('nombre')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.ciudad.abreviatura" for="field_abreviatura">Abreviatura</label>
+          <input
+            type="text"
+            class="form-control"
+            name="abreviatura"
+            id="field_abreviatura"
+            data-cy="abreviatura"
+            formControlName="abreviatura"
+          />
+          @if (editForm.get('abreviatura')!.invalid && (editForm.get('abreviatura')!.dirty || editForm.get('abreviatura')!.touched)) {
+            <div>
+              @if (editForm.get('abreviatura')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('abreviatura')?.errors?.minlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.minlength" [translateValues]="{ min: 2 }"
+                  >Este campo requiere al menos 2 caracteres.</small
+                >
+              }
+              @if (editForm.get('abreviatura')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: 5 }"
+                  >Este campo no puede superar más de 5 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.ciudad.conferencia" for="field_conferencia">Conferencia</label>
+          <select class="form-control" name="conferencia" formControlName="conferencia" id="field_conferencia" data-cy="conferencia">
+            <option [ngValue]="null">{{ 'cartridgeGmApp.Conferencia.null' | translate }}</option>
+            @for (conferencia of conferenciaValues; track $index) {
+              <option [value]="conferencia">{{ 'cartridgeGmApp.Conferencia.' + conferencia | translate }}</option>
+            }
+          </select>
+          @if (editForm.get('conferencia')!.invalid && (editForm.get('conferencia')!.dirty || editForm.get('conferencia')!.touched)) {
+            <div>
+              @if (editForm.get('conferencia')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.ciudad.activa" for="field_activa">Activa</label>
+          <input type="checkbox" class="form-check" name="activa" id="field_activa" data-cy="activa" formControlName="activa" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

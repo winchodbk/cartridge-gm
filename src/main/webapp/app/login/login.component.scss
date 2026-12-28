@@ -1,0 +1,59 @@
+/* El mismo cielo por franjas del juego */
+.portada {
+  display: grid;
+  gap: 1.75rem;
+  place-content: center;
+  min-height: calc(100vh - 11rem);
+  padding: 2rem 1rem;
+  border-radius: 0.5rem;
+  background-image: radial-gradient(circle at center, #fff 1px, transparent 1.5px),
+    radial-gradient(circle at center, #8f86ff 1px, transparent 1.5px),
+    linear-gradient(#0d0826 0 18%, #150f33 18% 36%, #1f1450 36% 54%, #321a66 54% 70%, #4c2075 70% 84%, #6b2a7c 84% 94%, #8f3a78 94%);
+  background-size:
+    173px 131px,
+    97px 149px,
+    100% 100%;
+  background-position:
+    20px 30px,
+    60px 90px,
+    0 0;
+}
+
+.marca {
+  text-align: center;
+
+  .nombre {
+    margin: 1rem 0 0;
+    color: #ffd23f;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1rem, 5vw, 1.4rem);
+    text-shadow: 3px 3px 0 #0b0720;
+  }
+}
+
+.acceso {
+  width: min(24rem, calc(100vw - 4rem));
+  padding: 1.75rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 0 0 rgba(6, 3, 20, 0.45);
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+}
+
+.form-check {
+  margin-bottom: 1.25rem;
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}

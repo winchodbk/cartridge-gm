@@ -258,3 +258,18 @@ To configure CI for your project, run the ci-cd sub-generator (`jhipster ci-cd`)
 [Leaflet]: https://leafletjs.com/
 [DefinitelyTyped]: https://definitelytyped.org/
 [Angular CLI]: https://cli.angular.io/
+
+## Base de datos
+
+El servidor no crea ni modifica tablas: los cambios se aplican a mano con scripts de MySQL.
+
+- `db/updates/`: tablas y campos. Cada script se ejecuta una vez, por orden de nombre.
+- `db/data/`: datos, después de los de `db/updates/`.
+
+En una base de datos nueva se ejecutan todos. En una que ya existe, sólo los que falten.
+
+Al generar entidades con JHipster hay que añadir `--skip-db-changelog` y escribir a mano los scripts:
+
+```
+npx jhipster jdl jhipster-jh.jdl --skip-db-changelog
+```

@@ -1,0 +1,31 @@
+{
+  "cartridgeGmApp": {
+    "lesion": {
+      "home": {
+        "title": "Injuries",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create injury",
+        "createOrEditLabel": "Create or edit injury",
+        "notFound": "No injuries yet"
+      },
+      "created": "Injury created with identifier {{ param }}",
+      "updated": "Injury updated with identifier {{ param }}",
+      "deleted": "Injury deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete injury {{ id }}?"
+      },
+      "detail": {
+        "title": "Injury"
+      },
+      "id": "ID",
+      "codigo": "Code",
+      "nombreEs": "Name (Spanish)",
+      "nombreEn": "Name (English)",
+      "probabilidad": "Chance per game (0 to 1)",
+      "duracionMinJornadas": "Min length (rounds)",
+      "duracionMaxJornadas": "Max length (rounds)",
+      "penalizacionRating": "Rating penalty",
+      "activo": "Active"
+    }
+  }
+}

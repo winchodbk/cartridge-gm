@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "apellido": {
+      "home": {
+        "title": "Apellidos",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear apellido",
+        "createOrEditLabel": "Crear o editar apellido",
+        "notFound": "Todavía no hay apellidos"
+      },
+      "created": "Apellido: creado con el identificador {{ param }}",
+      "updated": "Apellido: guardado con el identificador {{ param }}",
+      "deleted": "Apellido: eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar apellido {{ id }}?"
+      },
+      "detail": {
+        "title": "Apellido"
+      },
+      "id": "ID",
+      "valor": "Apellido",
+      "activo": "Activo"
+    }
+  }
+}

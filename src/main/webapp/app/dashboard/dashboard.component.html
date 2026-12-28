@@ -1,0 +1,26 @@
+<header class="cabecera">
+  @if (account$ | async; as account) {
+    <h1 jhiTranslate="dashboard.saludo" [translateValues]="{ nombre: account.firstName || account.login }" data-cy="saludo"></h1>
+  }
+  <p jhiTranslate="dashboard.intro"></p>
+</header>
+
+@for (grupo of grupos; track grupo.clave) {
+  <section [attr.aria-labelledby]="'grupo-' + grupo.clave">
+    <h2 [id]="'grupo-' + grupo.clave" jhiTranslate="dashboard.grupos.{{ grupo.clave }}"></h2>
+    <div class="tarjetas">
+      @for (maestro of grupo.maestros; track maestro.clave) {
+        <a class="tarjeta" [routerLink]="maestro.ruta" [attr.data-cy]="maestro.clave">
+          <fa-icon class="icono" [icon]="maestro.icono" [fixedWidth]="true"></fa-icon>
+          <span class="texto">
+            <span class="titulo" jhiTranslate="cartridgeGmApp.{{ maestro.clave }}.home.title"></span>
+            <span class="descripcion" jhiTranslate="dashboard.descripcion.{{ maestro.clave }}"></span>
+          </span>
+          @if (maestro.total$ | async; as total) {
+            <span class="total" [title]="total + ' ' + ('dashboard.registros' | translate)">{{ total }}</span>
+          }
+        </a>
+      }
+    </div>
+  </section>
+}

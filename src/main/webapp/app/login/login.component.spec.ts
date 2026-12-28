@@ -1,4 +1,3 @@
-jest.mock('app/core/auth/account.service');
 jest.mock('app/login/login.service');
 
 import { ElementRef } from '@angular/core';
@@ -8,8 +7,6 @@ import { Router, Navigation } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of, throwError } from 'rxjs';
 
-import { AccountService } from 'app/core/auth/account.service';
-
 import { LoginService } from './login.service';
 import LoginComponent from './login.component';
 
@@ -17,7 +14,6 @@ describe('LoginComponent', () => {
   let comp: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
   let mockRouter: Router;
-  let mockAccountService: AccountService;
   let mockLoginService: LoginService;
 
   beforeEach(waitForAsync(() => {
@@ -25,7 +21,6 @@ describe('LoginComponent', () => {
       imports: [RouterTestingModule.withRoutes([]), LoginComponent],
       providers: [
         FormBuilder,
-        AccountService,
         {
           provide: LoginService,
           useValue: {
@@ -44,45 +39,6 @@ describe('LoginComponent', () => {
     mockRouter = TestBed.inject(Router);
     jest.spyOn(mockRouter, 'navigate').mockImplementation(() => Promise.resolve(true));
     mockLoginService = TestBed.inject(LoginService);
-    mockAccountService = TestBed.inject(AccountService);
-  });
-
-  describe('ngOnInit', () => {
-    it('Should call accountService.identity on Init', () => {
-      // GIVEN
-      mockAccountService.identity = jest.fn(() => of(null));
-      mockAccountService.getAuthenticationState = jest.fn(() => of(null));
-
-      // WHEN
-      comp.ngOnInit();
-
-      // THEN
-      expect(mockAccountService.identity).toHaveBeenCalled();
-    });
-
-    it('Should call accountService.isAuthenticated on Init', () => {
-      // GIVEN
-      mockAccountService.identity = jest.fn(() => of(null));
-
-      // WHEN
-      comp.ngOnInit();
-
-      // THEN
-      expect(mockAccountService.isAuthenticated).toHaveBeenCalled();
-    });
-
-    it('should navigate to home page on Init if authenticated=true', () => {
-      // GIVEN
-      mockAccountService.identity = jest.fn(() => of(null));
-      mockAccountService.getAuthenticationState = jest.fn(() => of(null));
-      mockAccountService.isAuthenticated = () => true;
-
-      // WHEN
-      comp.ngOnInit();
-
-      // THEN
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['']);
-    });
   });
 
   describe('ngAfterViewInit', () => {
@@ -102,7 +58,7 @@ describe('LoginComponent', () => {
   });
 
   describe('login', () => {
-    it('should authenticate the user and navigate to home page', () => {
+    it('should authenticate the user and navigate to the dashboard', () => {
       // GIVEN
       const credentials = {
         username: 'admin',
@@ -122,10 +78,10 @@ describe('LoginComponent', () => {
       // THEN
       expect(comp.authenticationError).toEqual(false);
       expect(mockLoginService.login).toHaveBeenCalledWith(credentials);
-      expect(mockRouter.navigate).toHaveBeenCalledWith(['']);
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
     });
 
-    it('should authenticate the user but not navigate to home page if authentication process is already routing to cached url from localstorage', () => {
+    it('should authenticate the user but not navigate to the dashboard if authentication process is already routing to cached url from localstorage', () => {
       // GIVEN
       jest.spyOn(mockRouter, 'getCurrentNavigation').mockReturnValue({} as Navigation);
 

@@ -1,0 +1,37 @@
+{
+  "cartridgeGmApp": {
+    "estiloJuego": {
+      "home": {
+        "title": "Play styles",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create play style",
+        "createOrEditLabel": "Create or edit play style",
+        "notFound": "No play styles yet"
+      },
+      "created": "Play style created with identifier {{ param }}",
+      "updated": "Play style updated with identifier {{ param }}",
+      "deleted": "Play style deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete play style {{ id }}?"
+      },
+      "detail": {
+        "title": "Play style"
+      },
+      "id": "ID",
+      "codigo": "Code",
+      "nombreEs": "Name (Spanish)",
+      "nombreEn": "Name (English)",
+      "descripcionEs": "Description (Spanish)",
+      "descripcionEn": "Description (English)",
+      "ritmo": "Pace",
+      "multiplicadorDefensa": "Defense multiplier",
+      "pesoAtaqueTiroExt": "Offense: outside shooting",
+      "pesoAtaqueTiroInt": "Offense: inside scoring",
+      "pesoAtaquePase": "Offense: passing",
+      "pesoAtaqueRebote": "Offense: rebounding",
+      "pesoPuntosTiroExt": "Scoring share: outside",
+      "pesoPuntosTiroInt": "Scoring share: inside",
+      "activo": "Active"
+    }
+  }
+}

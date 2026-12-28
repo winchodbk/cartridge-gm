@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "apellido": {
+      "home": {
+        "title": "Last names",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create last name",
+        "createOrEditLabel": "Create or edit last name",
+        "notFound": "No last names yet"
+      },
+      "created": "Last name created with identifier {{ param }}",
+      "updated": "Last name updated with identifier {{ param }}",
+      "deleted": "Last name deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete last name {{ id }}?"
+      },
+      "detail": {
+        "title": "Last name"
+      },
+      "id": "ID",
+      "valor": "Last name",
+      "activo": "Active"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (apellido) {
+      <div>
+        <h2 data-cy="apellidoDetailsHeading"><span jhiTranslate="cartridgeGmApp.apellido.detail.title">Apellido</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ apellido.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.apellido.valor">Valor</span></dt>
+          <dd>
+            <span>{{ apellido.valor }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.apellido.activo">Activo</span></dt>
+          <dd>
+            <span>{{ apellido.activo }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/apellido', apellido.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

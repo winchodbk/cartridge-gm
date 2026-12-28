@@ -1,13 +1,21 @@
 {
   "global": {
-    "title": "CartridgeGm",
+    "title": "Cartridge GM",
     "browsehappy": "You are using an <strong>outdated</strong> browser. Please <a href=\"http://browsehappy.com/?locale=en\">upgrade your browser</a> to improve your experience.",
     "menu": {
       "home": "Home",
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entities",
-        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
+        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
+        "ciudad": "City",
+        "apodoEquipo": "Nickname",
+        "nombre": "First name",
+        "apellido": "Last name",
+        "arquetipoJugador": "Archetype",
+        "presetLiga": "League rules",
+        "lesion": "Injury",
+        "estiloJuego": "Play style"
       },
       "account": {
         "main": "Account",
@@ -141,7 +149,13 @@
     "file": {
       "could.not.extract": "Could not extract file",
       "not.image": "File was expected to be an image but was found to be \"{{ fileType }}\""
-    }
+    },
+    "mejorDeImpar": "Series must be best of 1, 3, 5 or 7.",
+    "plazasPotenciaDeDos": "Cup and playoff spots must fill a bracket: 2, 4 or 8 per conference.",
+    "minimoMayorQuePlantilla": "The player minimum cannot exceed the roster size.",
+    "edadesDesordenadas": "Decline must start after the last growth age.",
+    "duracionDesordenada": "The minimum length cannot exceed the maximum.",
+    "pesosACero": "At least one weight in each group must be greater than 0."
   },
-  "footer": "This is your footer"
+  "footer": "Cartridge GM · Catalog server"
 }

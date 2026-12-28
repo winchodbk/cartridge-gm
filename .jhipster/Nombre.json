@@ -1,0 +1,25 @@
+{
+  "annotations": {
+    "changelogDate": "20261210135048"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "entityTableName": "nombre",
+  "fields": [
+    {
+      "fieldName": "valor",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Nombre",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

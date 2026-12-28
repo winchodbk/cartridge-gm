@@ -1,0 +1,23 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "saludo": "Hi, {{ nombre }}",
+    "intro": "Edit everything the game reads when a league is created.",
+    "grupos": {
+      "liga": "League",
+      "jugadores": "Players",
+      "partido": "Game"
+    },
+    "descripcion": {
+      "presetLiga": "Format, market, cup, playoffs and balance",
+      "ciudad": "Team locations and their conference",
+      "apodoEquipo": "Randomly combined with cities",
+      "arquetipoJugador": "Build and strengths per position",
+      "nombre": "Used to generate players",
+      "apellido": "Used to generate players",
+      "lesion": "Chance, length and effect",
+      "estiloJuego": "Pace, defense and offensive split"
+    },
+    "registros": "records"
+  }
+}

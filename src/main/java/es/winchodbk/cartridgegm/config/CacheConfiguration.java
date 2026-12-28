@@ -48,6 +48,14 @@ public class CacheConfiguration {
             createCache(cm, es.winchodbk.cartridgegm.domain.User.class.getName());
             createCache(cm, es.winchodbk.cartridgegm.domain.Authority.class.getName());
             createCache(cm, es.winchodbk.cartridgegm.domain.User.class.getName() + ".authorities");
+            createCache(cm, es.winchodbk.cartridgegm.domain.Ciudad.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.ApodoEquipo.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.Nombre.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.Apellido.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.ArquetipoJugador.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.PresetLiga.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.Lesion.class.getName());
+            createCache(cm, es.winchodbk.cartridgegm.domain.EstiloJuego.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

@@ -1,0 +1,23 @@
+{
+  "dashboard": {
+    "title": "Panel",
+    "saludo": "Hola, {{ nombre }}",
+    "intro": "Aquí se edita todo lo que el juego lee al crear una liga.",
+    "grupos": {
+      "liga": "Liga",
+      "jugadores": "Jugadores",
+      "partido": "Partido"
+    },
+    "descripcion": {
+      "presetLiga": "Formato, mercado, copa, playoffs y equilibrio",
+      "ciudad": "Sedes de los equipos y su conferencia",
+      "apodoEquipo": "Se combinan con las ciudades al azar",
+      "arquetipoJugador": "Físico y puntos fuertes por posición",
+      "nombre": "Para generar jugadores",
+      "apellido": "Para generar jugadores",
+      "lesion": "Probabilidad, duración y efecto",
+      "estiloJuego": "Ritmo, defensa y reparto del ataque"
+    },
+    "registros": "registros"
+  }
+}

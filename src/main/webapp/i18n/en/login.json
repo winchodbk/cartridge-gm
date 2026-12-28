@@ -4,7 +4,7 @@
     "form": {
       "password": "Password",
       "password.placeholder": "Your password",
-      "rememberme": "Remember me",
+      "rememberme": "Keep me signed in",
       "button": "Sign in"
     },
     "messages": {

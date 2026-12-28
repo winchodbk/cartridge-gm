@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (presetLiga) {
+      <div>
+        <h2 data-cy="presetLigaDetailsHeading"><span jhiTranslate="cartridgeGmApp.presetLiga.detail.title">Preset Liga</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ presetLiga.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ presetLiga.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.nombreEs">Nombre Es</span></dt>
+          <dd>
+            <span>{{ presetLiga.nombreEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.nombreEn">Nombre En</span></dt>
+          <dd>
+            <span>{{ presetLiga.nombreEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.numEquipos">Num Equipos</span></dt>
+          <dd>
+            <span>{{ presetLiga.numEquipos }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.tamanoPlantilla">Tamano Plantilla</span></dt>
+          <dd>
+            <span>{{ presetLiga.tamanoPlantilla }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.limiteEstrellas">Limite Estrellas</span></dt>
+          <dd>
+            <span>{{ presetLiga.limiteEstrellas }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.rondasDraft">Rondas Draft</span></dt>
+          <dd>
+            <span>{{ presetLiga.rondasDraft }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.rookiesExtra">Rookies Extra</span></dt>
+          <dd>
+            <span>{{ presetLiga.rookiesExtra }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.minJugadoresPlantilla">Min Jugadores Plantilla</span></dt>
+          <dd>
+            <span>{{ presetLiga.minJugadoresPlantilla }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.maxAnosContrato">Max Anos Contrato</span></dt>
+          <dd>
+            <span>{{ presetLiga.maxAnosContrato }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.diasMercado">Dias Mercado</span></dt>
+          <dd>
+            <span>{{ presetLiga.diasMercado }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.nombreCopaEs">Nombre Copa Es</span></dt>
+          <dd>
+            <span>{{ presetLiga.nombreCopaEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.nombreCopaEn">Nombre Copa En</span></dt>
+          <dd>
+            <span>{{ presetLiga.nombreCopaEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.plazasCopa">Plazas Copa</span></dt>
+          <dd>
+            <span>{{ presetLiga.plazasCopa }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.plazasPlayoffs">Plazas Playoffs</span></dt>
+          <dd>
+            <span>{{ presetLiga.plazasPlayoffs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.mejorDePlayoffs">Mejor De Playoffs</span></dt>
+          <dd>
+            <span>{{ presetLiga.mejorDePlayoffs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.ajusteNivelJugadores">Ajuste Nivel Jugadores</span></dt>
+          <dd>
+            <span>{{ presetLiga.ajusteNivelJugadores }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.ajusteNivelRookies">Ajuste Nivel Rookies</span></dt>
+          <dd>
+            <span>{{ presetLiga.ajusteNivelRookies }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.mediaPrimeraEstrella">Media Primera Estrella</span></dt>
+          <dd>
+            <span>{{ presetLiga.mediaPrimeraEstrella }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.mediaPorEstrella">Media Por Estrella</span></dt>
+          <dd>
+            <span>{{ presetLiga.mediaPorEstrella }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.edadFinProgresion">Edad Fin Progresion</span></dt>
+          <dd>
+            <span>{{ presetLiga.edadFinProgresion }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.edadInicioDeclive">Edad Inicio Declive</span></dt>
+          <dd>
+            <span>{{ presetLiga.edadInicioDeclive }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.edadMinRetiro">Edad Min Retiro</span></dt>
+          <dd>
+            <span>{{ presetLiga.edadMinRetiro }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.factorRetiro">Factor Retiro</span></dt>
+          <dd>
+            <span>{{ presetLiga.factorRetiro }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.exponenteAnotacion">Exponente Anotacion</span></dt>
+          <dd>
+            <span>{{ presetLiga.exponenteAnotacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.presetLiga.esDefecto">Es Defecto</span></dt>
+          <dd>
+            <span>{{ presetLiga.esDefecto }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/preset-liga', presetLiga.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

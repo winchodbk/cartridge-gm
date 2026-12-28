@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "nombre": {
+      "home": {
+        "title": "Nombres",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear nombre",
+        "createOrEditLabel": "Crear o editar nombre",
+        "notFound": "Todavía no hay nombres"
+      },
+      "created": "Nombre: creado con el identificador {{ param }}",
+      "updated": "Nombre: guardado con el identificador {{ param }}",
+      "deleted": "Nombre: eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar nombre {{ id }}?"
+      },
+      "detail": {
+        "title": "Nombre"
+      },
+      "id": "ID",
+      "valor": "Nombre",
+      "activo": "Activo"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+<div>
+  <h2 id="page-heading" data-cy="EstiloJuegoHeading">
+    <span jhiTranslate="cartridgeGmApp.estiloJuego.home.title">Estilo Juegos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.estiloJuego.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-estilo-juego"
+        [routerLink]="['/estilo-juego/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.estiloJuego.home.createLabel">Crear nuevo Estilo Juego</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <jhi-filter [filters]="filters"></jhi-filter>
+
+  @if (estiloJuegos?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="cartridgeGmApp.estiloJuego.home.notFound">Ningún Estilo Juegos encontrado</span>
+    </div>
+  }
+
+  @if (estiloJuegos && estiloJuegos.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.estiloJuego.codigo">Codigo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreEs">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.estiloJuego.nombreEs">Nombre Es</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ritmo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.estiloJuego.ritmo">Ritmo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="multiplicadorDefensa">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.estiloJuego.multiplicadorDefensa">Multiplicador Defensa</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.estiloJuego.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (estiloJuego of estiloJuegos; track trackId) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/estilo-juego', estiloJuego.id, 'view']">{{ estiloJuego.id }}</a>
+              </td>
+              <td>{{ estiloJuego.codigo }}</td>
+              <td>{{ estiloJuego.nombreEs }}</td>
+              <td>{{ estiloJuego.ritmo }}</td>
+              <td>{{ estiloJuego.multiplicadorDefensa }}</td>
+              <td>{{ estiloJuego.activo }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/estilo-juego', estiloJuego.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/estilo-juego', estiloJuego.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(estiloJuego)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (estiloJuegos && estiloJuegos.length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

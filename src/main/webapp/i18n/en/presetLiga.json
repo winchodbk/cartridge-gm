@@ -1,0 +1,64 @@
+{
+  "cartridgeGmApp": {
+    "presetLiga": {
+      "home": {
+        "title": "League rules",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create league rules",
+        "createOrEditLabel": "Create or edit league rules",
+        "notFound": "No league rules yet"
+      },
+      "created": "League rules created with identifier {{ param }}",
+      "updated": "League rules updated with identifier {{ param }}",
+      "deleted": "League rules deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete league rules {{ id }}?"
+      },
+      "detail": {
+        "title": "League rules"
+      },
+      "id": "ID",
+      "codigo": "Code",
+      "nombreEs": "Name (Spanish)",
+      "nombreEn": "Name (English)",
+      "numEquipos": "Teams",
+      "tamanoPlantilla": "Roster size",
+      "limiteEstrellas": "Star cap",
+      "rondasDraft": "Draft rounds",
+      "rookiesExtra": "Extra draft prospects",
+      "minJugadoresPlantilla": "Minimum players to compete",
+      "maxAnosContrato": "Max contract years",
+      "diasMercado": "Days per market window",
+      "nombreCopaEs": "Cup name (Spanish)",
+      "nombreCopaEn": "Cup name (English)",
+      "plazasCopa": "Cup teams per conference",
+      "plazasPlayoffs": "Playoff teams per conference",
+      "mejorDePlayoffs": "Playoff series best of",
+      "ajusteNivelJugadores": "Player level offset",
+      "ajusteNivelRookies": "Rookie level offset",
+      "mediaPrimeraEstrella": "Overall for the first star",
+      "mediaPorEstrella": "Overall points per extra star",
+      "edadFinProgresion": "Last growth age",
+      "edadInicioDeclive": "Age when decline starts",
+      "edadMinRetiro": "Minimum retirement age",
+      "factorRetiro": "Retirement multiplier",
+      "exponenteAnotacion": "Scoring concentration",
+      "esDefecto": "Default",
+      "porDefecto": "The game's own",
+      "seccion": {
+        "general": "General",
+        "plantilla": "Rosters, draft and market",
+        "torneos": "Cup and playoffs",
+        "equilibrio": "Game balance"
+      },
+      "ayuda": {
+        "opcional": "Anything left empty uses the game's own value. Changes only affect new leagues.",
+        "ajusteNivelJugadores": "Points added to everyone's overall. 0 keeps the current level.",
+        "ajusteNivelRookies": "Same, but only for draft rookies.",
+        "mediaPorEstrella": "With 71 and 5: 71 to 75 is 1 star, 76 to 80 is 2…",
+        "factorRetiro": "1 is normal, 0 disables retirements and 2 doubles them.",
+        "exponenteAnotacion": "The higher it is, the more points stars take. Normal is 2.8."
+      }
+    }
+  }
+}

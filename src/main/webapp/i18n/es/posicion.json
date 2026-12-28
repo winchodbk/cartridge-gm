@@ -1,0 +1,12 @@
+{
+  "cartridgeGmApp": {
+    "Posicion": {
+      "null": "",
+      "PG": "Base",
+      "SG": "Escolta",
+      "SF": "Alero",
+      "PF": "Ala-pívot",
+      "C": "Pívot"
+    }
+  }
+}

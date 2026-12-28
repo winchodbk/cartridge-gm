@@ -1,0 +1,64 @@
+{
+  "cartridgeGmApp": {
+    "presetLiga": {
+      "home": {
+        "title": "Reglas de liga",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear reglas de liga",
+        "createOrEditLabel": "Crear o editar reglas de liga",
+        "notFound": "Todavía no hay reglas de liga"
+      },
+      "created": "Reglas de liga: creadas con el identificador {{ param }}",
+      "updated": "Reglas de liga: guardadas con el identificador {{ param }}",
+      "deleted": "Reglas de liga: eliminadas con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar reglas de liga {{ id }}?"
+      },
+      "detail": {
+        "title": "Reglas de liga"
+      },
+      "id": "ID",
+      "codigo": "Código",
+      "nombreEs": "Nombre (español)",
+      "nombreEn": "Nombre (inglés)",
+      "numEquipos": "Equipos",
+      "tamanoPlantilla": "Jugadores por plantilla",
+      "limiteEstrellas": "Límite de estrellas",
+      "rondasDraft": "Rondas de draft",
+      "rookiesExtra": "Prospectos extra en el draft",
+      "minJugadoresPlantilla": "Mínimo de jugadores para competir",
+      "maxAnosContrato": "Años máximos de contrato",
+      "diasMercado": "Días de cada mercado",
+      "nombreCopaEs": "Nombre de la copa (español)",
+      "nombreCopaEn": "Nombre de la copa (inglés)",
+      "plazasCopa": "Equipos por conferencia en la copa",
+      "plazasPlayoffs": "Equipos por conferencia en playoffs",
+      "mejorDePlayoffs": "Eliminatorias al mejor de",
+      "ajusteNivelJugadores": "Ajuste del nivel de los jugadores",
+      "ajusteNivelRookies": "Ajuste del nivel de los novatos",
+      "mediaPrimeraEstrella": "Media para la primera estrella",
+      "mediaPorEstrella": "Puntos de media por cada estrella más",
+      "edadFinProgresion": "Última edad de progresión",
+      "edadInicioDeclive": "Edad a la que empieza el declive",
+      "edadMinRetiro": "Edad mínima de retirada",
+      "factorRetiro": "Multiplicador de retiradas",
+      "exponenteAnotacion": "Concentración de la anotación",
+      "esDefecto": "Por defecto",
+      "porDefecto": "El que use el juego",
+      "seccion": {
+        "general": "General",
+        "plantilla": "Plantillas, draft y mercado",
+        "torneos": "Copa y playoffs",
+        "equilibrio": "Equilibrio del juego"
+      },
+      "ayuda": {
+        "opcional": "Lo que dejes vacío usará el valor del propio juego. Los cambios solo afectan a las ligas nuevas.",
+        "ajusteNivelJugadores": "Puntos que se suman a la media de todos. 0 deja el nivel actual.",
+        "ajusteNivelRookies": "Igual, pero solo para los novatos del draft.",
+        "mediaPorEstrella": "Con 71 y 5: de 71 a 75 es 1 estrella, de 76 a 80 son 2…",
+        "factorRetiro": "1 es lo normal, 0 desactiva las retiradas y 2 las duplica.",
+        "exponenteAnotacion": "Cuanto más alto, más puntos acaparan las estrellas. Lo normal es 2,8."
+      }
+    }
+  }
+}

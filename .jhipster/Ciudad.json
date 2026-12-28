@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "changelogDate": "20261210134848"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "entityTableName": "ciudad",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "abreviatura",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "5",
+      "fieldValidateRulesMinlength": "2"
+    },
+    {
+      "fieldName": "conferencia",
+      "fieldType": "Conferencia",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ESTE,OESTE"
+    },
+    {
+      "fieldName": "activa",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Ciudad",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

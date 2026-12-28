@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (estiloJuego) {
+      <div>
+        <h2 data-cy="estiloJuegoDetailsHeading"><span jhiTranslate="cartridgeGmApp.estiloJuego.detail.title">Estilo Juego</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ estiloJuego.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ estiloJuego.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.nombreEs">Nombre Es</span></dt>
+          <dd>
+            <span>{{ estiloJuego.nombreEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.nombreEn">Nombre En</span></dt>
+          <dd>
+            <span>{{ estiloJuego.nombreEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.descripcionEs">Descripcion Es</span></dt>
+          <dd>
+            <span>{{ estiloJuego.descripcionEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.descripcionEn">Descripcion En</span></dt>
+          <dd>
+            <span>{{ estiloJuego.descripcionEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.ritmo">Ritmo</span></dt>
+          <dd>
+            <span>{{ estiloJuego.ritmo }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.multiplicadorDefensa">Multiplicador Defensa</span></dt>
+          <dd>
+            <span>{{ estiloJuego.multiplicadorDefensa }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueTiroExt">Peso Ataque Tiro Ext</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoAtaqueTiroExt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueTiroInt">Peso Ataque Tiro Int</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoAtaqueTiroInt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaquePase">Peso Ataque Pase</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoAtaquePase }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoAtaqueRebote">Peso Ataque Rebote</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoAtaqueRebote }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoPuntosTiroExt">Peso Puntos Tiro Ext</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoPuntosTiroExt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.pesoPuntosTiroInt">Peso Puntos Tiro Int</span></dt>
+          <dd>
+            <span>{{ estiloJuego.pesoPuntosTiroInt }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.estiloJuego.activo">Activo</span></dt>
+          <dd>
+            <span>{{ estiloJuego.activo }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/estilo-juego', estiloJuego.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,171 @@
+<div>
+  <h2 id="page-heading" data-cy="PresetLigaHeading">
+    <span jhiTranslate="cartridgeGmApp.presetLiga.home.title">Preset Ligas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.presetLiga.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-preset-liga"
+        [routerLink]="['/preset-liga/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="cartridgeGmApp.presetLiga.home.createLabel">Crear nuevo Preset Liga</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <jhi-filter [filters]="filters"></jhi-filter>
+
+  @if (presetLigas?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="cartridgeGmApp.presetLiga.home.notFound">Ningún Preset Ligas encontrado</span>
+    </div>
+  }
+
+  @if (presetLigas && presetLigas.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.codigo">Codigo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreEs">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.nombreEs">Nombre Es</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numEquipos">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.numEquipos">Num Equipos</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tamanoPlantilla">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.tamanoPlantilla">Tamano Plantilla</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="limiteEstrellas">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.limiteEstrellas">Limite Estrellas</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rondasDraft">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.rondasDraft">Rondas Draft</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="diasMercado">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.diasMercado">Dias Mercado</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mejorDePlayoffs">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.mejorDePlayoffs">Mejor De Playoffs</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="esDefecto">
+              <div class="d-flex">
+                <span jhiTranslate="cartridgeGmApp.presetLiga.esDefecto">Es Defecto</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (presetLiga of presetLigas; track trackId) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/preset-liga', presetLiga.id, 'view']">{{ presetLiga.id }}</a>
+              </td>
+              <td>{{ presetLiga.codigo }}</td>
+              <td>{{ presetLiga.nombreEs }}</td>
+              <td>{{ presetLiga.numEquipos }}</td>
+              <td>{{ presetLiga.tamanoPlantilla }}</td>
+              <td>{{ presetLiga.limiteEstrellas }}</td>
+              <td>{{ presetLiga.rondasDraft }}</td>
+              <td>{{ presetLiga.diasMercado }}</td>
+              <td>{{ presetLiga.mejorDePlayoffs }}</td>
+              <td>{{ presetLiga.esDefecto }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/preset-liga', presetLiga.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/preset-liga', presetLiga.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(presetLiga)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (presetLigas && presetLigas.length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

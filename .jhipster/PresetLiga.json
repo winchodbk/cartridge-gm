@@ -1,0 +1,187 @@
+{
+  "annotations": {
+    "changelogDate": "20261210135348"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "entityTableName": "preset_liga",
+  "fields": [
+    {
+      "fieldName": "codigo",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "nombreEs",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "nombreEn",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "numEquipos",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max", "required"],
+      "fieldValidateRulesMax": "40",
+      "fieldValidateRulesMin": "4"
+    },
+    {
+      "fieldName": "tamanoPlantilla",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max", "required"],
+      "fieldValidateRulesMax": "18",
+      "fieldValidateRulesMin": "8"
+    },
+    {
+      "fieldName": "limiteEstrellas",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max", "required"],
+      "fieldValidateRulesMax": "500",
+      "fieldValidateRulesMin": "20"
+    },
+    {
+      "fieldName": "rondasDraft",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max", "required"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "rookiesExtra",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "100",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "minJugadoresPlantilla",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "18",
+      "fieldValidateRulesMin": "5"
+    },
+    {
+      "fieldName": "maxAnosContrato",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "diasMercado",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "30",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "nombreCopaEs",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "nombreCopaEn",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "plazasCopa",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "4",
+      "fieldValidateRulesMin": "2"
+    },
+    {
+      "fieldName": "plazasPlayoffs",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "8",
+      "fieldValidateRulesMin": "2"
+    },
+    {
+      "fieldName": "mejorDePlayoffs",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "7",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "ajusteNivelJugadores",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "20",
+      "fieldValidateRulesMin": "-20"
+    },
+    {
+      "fieldName": "ajusteNivelRookies",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "20",
+      "fieldValidateRulesMin": "-20"
+    },
+    {
+      "fieldName": "mediaPrimeraEstrella",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "90",
+      "fieldValidateRulesMin": "50"
+    },
+    {
+      "fieldName": "mediaPorEstrella",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "15",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "edadFinProgresion",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "40",
+      "fieldValidateRulesMin": "18"
+    },
+    {
+      "fieldName": "edadInicioDeclive",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "45",
+      "fieldValidateRulesMin": "20"
+    },
+    {
+      "fieldName": "edadMinRetiro",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "50",
+      "fieldValidateRulesMin": "25"
+    },
+    {
+      "fieldName": "factorRetiro",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "exponenteAnotacion",
+      "fieldType": "Double",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "6",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "esDefecto",
+      "fieldType": "Boolean"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "PresetLiga",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

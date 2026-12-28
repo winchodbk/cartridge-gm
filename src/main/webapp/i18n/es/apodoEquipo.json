@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "apodoEquipo": {
+      "home": {
+        "title": "Apodos de equipo",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear apodo",
+        "createOrEditLabel": "Crear o editar apodo",
+        "notFound": "Todavía no hay apodos de equipo"
+      },
+      "created": "Apodo: creado con el identificador {{ param }}",
+      "updated": "Apodo: guardado con el identificador {{ param }}",
+      "deleted": "Apodo: eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar apodo {{ id }}?"
+      },
+      "detail": {
+        "title": "Apodo"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "activo": "Activo"
+    }
+  }
+}

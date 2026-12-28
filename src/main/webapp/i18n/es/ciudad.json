@@ -1,0 +1,27 @@
+{
+  "cartridgeGmApp": {
+    "ciudad": {
+      "home": {
+        "title": "Ciudades",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear ciudad",
+        "createOrEditLabel": "Crear o editar ciudad",
+        "notFound": "Todavía no hay ciudades"
+      },
+      "created": "Ciudad: creada con el identificador {{ param }}",
+      "updated": "Ciudad: guardada con el identificador {{ param }}",
+      "deleted": "Ciudad: eliminada con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar ciudad {{ id }}?"
+      },
+      "detail": {
+        "title": "Ciudad"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "abreviatura": "Abreviatura",
+      "conferencia": "Conferencia",
+      "activa": "Activa"
+    }
+  }
+}

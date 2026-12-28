@@ -1,0 +1,232 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-lesion-heading" data-cy="LesionCreateUpdateHeading" jhiTranslate="cartridgeGmApp.lesion.home.createOrEditLabel">
+        Crear o editar Lesion
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.codigo" for="field_codigo">Codigo</label>
+          <input type="text" class="form-control" name="codigo" id="field_codigo" data-cy="codigo" formControlName="codigo" />
+          @if (editForm.get('codigo')!.invalid && (editForm.get('codigo')!.dirty || editForm.get('codigo')!.touched)) {
+            <div>
+              @if (editForm.get('codigo')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.nombreEs" for="field_nombreEs">Nombre Es</label>
+          <input type="text" class="form-control" name="nombreEs" id="field_nombreEs" data-cy="nombreEs" formControlName="nombreEs" />
+          @if (editForm.get('nombreEs')!.invalid && (editForm.get('nombreEs')!.dirty || editForm.get('nombreEs')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEs')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.nombreEn" for="field_nombreEn">Nombre En</label>
+          <input type="text" class="form-control" name="nombreEn" id="field_nombreEn" data-cy="nombreEn" formControlName="nombreEn" />
+          @if (editForm.get('nombreEn')!.invalid && (editForm.get('nombreEn')!.dirty || editForm.get('nombreEn')!.touched)) {
+            <div>
+              @if (editForm.get('nombreEn')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.probabilidad" for="field_probabilidad">Probabilidad</label>
+          <input
+            type="number"
+            class="form-control"
+            name="probabilidad"
+            id="field_probabilidad"
+            data-cy="probabilidad"
+            formControlName="probabilidad"
+          />
+          @if (editForm.get('probabilidad')!.invalid && (editForm.get('probabilidad')!.dirty || editForm.get('probabilidad')!.touched)) {
+            <div>
+              @if (editForm.get('probabilidad')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('probabilidad')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('probabilidad')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 1 }"
+                  >Este campo no puede ser mayor que 1.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('probabilidad')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.duracionMinJornadas" for="field_duracionMinJornadas"
+            >Duracion Min Jornadas</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="duracionMinJornadas"
+            id="field_duracionMinJornadas"
+            data-cy="duracionMinJornadas"
+            formControlName="duracionMinJornadas"
+          />
+          @if (
+            editForm.get('duracionMinJornadas')!.invalid &&
+            (editForm.get('duracionMinJornadas')!.dirty || editForm.get('duracionMinJornadas')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('duracionMinJornadas')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('duracionMinJornadas')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('duracionMinJornadas')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 60 }"
+                  >Este campo no puede ser mayor que 60.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('duracionMinJornadas')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.duracionMaxJornadas" for="field_duracionMaxJornadas"
+            >Duracion Max Jornadas</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="duracionMaxJornadas"
+            id="field_duracionMaxJornadas"
+            data-cy="duracionMaxJornadas"
+            formControlName="duracionMaxJornadas"
+          />
+          @if (
+            editForm.get('duracionMaxJornadas')!.invalid &&
+            (editForm.get('duracionMaxJornadas')!.dirty || editForm.get('duracionMaxJornadas')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('duracionMaxJornadas')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('duracionMaxJornadas')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 1 }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              @if (editForm.get('duracionMaxJornadas')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 60 }"
+                  >Este campo no puede ser mayor que 60.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('duracionMaxJornadas')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.penalizacionRating" for="field_penalizacionRating"
+            >Penalizacion Rating</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="penalizacionRating"
+            id="field_penalizacionRating"
+            data-cy="penalizacionRating"
+            formControlName="penalizacionRating"
+          />
+          @if (
+            editForm.get('penalizacionRating')!.invalid &&
+            (editForm.get('penalizacionRating')!.dirty || editForm.get('penalizacionRating')!.touched)
+          ) {
+            <div>
+              @if (editForm.get('penalizacionRating')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('penalizacionRating')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: 0 }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (editForm.get('penalizacionRating')?.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: 30 }"
+                  >Este campo no puede ser mayor que 30.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('penalizacionRating')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="cartridgeGmApp.lesion.activo" for="field_activo">Activo</label>
+          <input type="checkbox" class="form-check" name="activo" id="field_activo" data-cy="activo" formControlName="activo" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

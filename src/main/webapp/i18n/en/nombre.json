@@ -1,0 +1,25 @@
+{
+  "cartridgeGmApp": {
+    "nombre": {
+      "home": {
+        "title": "First names",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create first name",
+        "createOrEditLabel": "Create or edit first name",
+        "notFound": "No first names yet"
+      },
+      "created": "First name created with identifier {{ param }}",
+      "updated": "First name updated with identifier {{ param }}",
+      "deleted": "First name deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete first name {{ id }}?"
+      },
+      "detail": {
+        "title": "First name"
+      },
+      "id": "ID",
+      "valor": "First name",
+      "activo": "Active"
+    }
+  }
+}

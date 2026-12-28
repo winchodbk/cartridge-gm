@@ -1,18 +1,37 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+import { map } from 'rxjs/operators';
 
 import { Authority } from 'app/config/authority.constants';
+import { AccountService } from 'app/core/auth/account.service';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { errorRoute } from './layouts/error/error.route';
 
-import HomeComponent from './home/home.component';
+import DashboardComponent from './dashboard/dashboard.component';
 import NavbarComponent from './layouts/navbar/navbar.component';
 import LoginComponent from './login/login.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
-    title: 'home.title',
+    pathMatch: 'full',
+    component: LoginComponent,
+    title: 'login.title',
+    // Con la sesión iniciada, la portada es el panel
+    canActivate: [
+      () => {
+        const router = inject(Router);
+        return inject(AccountService)
+          .identity()
+          .pipe(map(account => (account ? router.createUrlTree(['/dashboard']) : true)));
+      },
+    ],
+  },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    title: 'dashboard.title',
+    canActivate: [UserRouteAccessService],
   },
   {
     path: '',
@@ -33,8 +52,8 @@ const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginComponent,
-    title: 'login.title',
+    pathMatch: 'full',
+    redirectTo: '',
   },
   {
     path: '',

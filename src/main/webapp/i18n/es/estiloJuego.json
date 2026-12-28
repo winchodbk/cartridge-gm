@@ -1,0 +1,37 @@
+{
+  "cartridgeGmApp": {
+    "estiloJuego": {
+      "home": {
+        "title": "Estilos de juego",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear estilo de juego",
+        "createOrEditLabel": "Crear o editar estilo de juego",
+        "notFound": "Todavía no hay estilos de juego"
+      },
+      "created": "Estilo de juego: creado con el identificador {{ param }}",
+      "updated": "Estilo de juego: guardado con el identificador {{ param }}",
+      "deleted": "Estilo de juego: eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar estilo de juego {{ id }}?"
+      },
+      "detail": {
+        "title": "Estilo de juego"
+      },
+      "id": "ID",
+      "codigo": "Código",
+      "nombreEs": "Nombre (español)",
+      "nombreEn": "Nombre (inglés)",
+      "descripcionEs": "Descripción (español)",
+      "descripcionEn": "Descripción (inglés)",
+      "ritmo": "Ritmo",
+      "multiplicadorDefensa": "Multiplicador de defensa",
+      "pesoAtaqueTiroExt": "Ataque: tiro exterior",
+      "pesoAtaqueTiroInt": "Ataque: tiro interior",
+      "pesoAtaquePase": "Ataque: pase",
+      "pesoAtaqueRebote": "Ataque: rebote",
+      "pesoPuntosTiroExt": "Reparto de puntos: tiro exterior",
+      "pesoPuntosTiroInt": "Reparto de puntos: tiro interior",
+      "activo": "Activo"
+    }
+  }
+}

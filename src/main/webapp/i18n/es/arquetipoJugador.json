@@ -1,0 +1,39 @@
+{
+  "cartridgeGmApp": {
+    "arquetipoJugador": {
+      "home": {
+        "title": "Arquetipos de jugador",
+        "refreshListLabel": "Actualizar",
+        "createLabel": "Crear arquetipo",
+        "createOrEditLabel": "Crear o editar arquetipo",
+        "notFound": "Todavía no hay arquetipos de jugador"
+      },
+      "created": "Arquetipo: creado con el identificador {{ param }}",
+      "updated": "Arquetipo: guardado con el identificador {{ param }}",
+      "deleted": "Arquetipo: eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quieres eliminar arquetipo {{ id }}?"
+      },
+      "detail": {
+        "title": "Arquetipo"
+      },
+      "id": "ID",
+      "codigo": "Código",
+      "posicion": "Posición",
+      "nombreEs": "Nombre (español)",
+      "nombreEn": "Nombre (inglés)",
+      "pesoAparicion": "Frecuencia de aparición",
+      "alturaMinCm": "Altura mínima (cm)",
+      "alturaMaxCm": "Altura máxima (cm)",
+      "pesoMinKg": "Peso mínimo (kg)",
+      "pesoMaxKg": "Peso máximo (kg)",
+      "pesoTiroExt": "Tiro exterior",
+      "pesoTiroInt": "Tiro interior",
+      "pesoPase": "Pase",
+      "pesoDefensa": "Defensa",
+      "pesoRebote": "Rebote",
+      "pesoFisico": "Físico",
+      "activo": "Activo"
+    }
+  }
+}

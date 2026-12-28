@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (lesion) {
+      <div>
+        <h2 data-cy="lesionDetailsHeading"><span jhiTranslate="cartridgeGmApp.lesion.detail.title">Lesion</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ lesion.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ lesion.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.nombreEs">Nombre Es</span></dt>
+          <dd>
+            <span>{{ lesion.nombreEs }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.nombreEn">Nombre En</span></dt>
+          <dd>
+            <span>{{ lesion.nombreEn }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.probabilidad">Probabilidad</span></dt>
+          <dd>
+            <span>{{ lesion.probabilidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.duracionMinJornadas">Duracion Min Jornadas</span></dt>
+          <dd>
+            <span>{{ lesion.duracionMinJornadas }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.duracionMaxJornadas">Duracion Max Jornadas</span></dt>
+          <dd>
+            <span>{{ lesion.duracionMaxJornadas }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.penalizacionRating">Penalizacion Rating</span></dt>
+          <dd>
+            <span>{{ lesion.penalizacionRating }}</span>
+          </dd>
+          <dt><span jhiTranslate="cartridgeGmApp.lesion.activo">Activo</span></dt>
+          <dd>
+            <span>{{ lesion.activo }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/lesion', lesion.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

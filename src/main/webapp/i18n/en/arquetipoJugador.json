@@ -1,0 +1,39 @@
+{
+  "cartridgeGmApp": {
+    "arquetipoJugador": {
+      "home": {
+        "title": "Player archetypes",
+        "refreshListLabel": "Refresh",
+        "createLabel": "Create archetype",
+        "createOrEditLabel": "Create or edit archetype",
+        "notFound": "No player archetypes yet"
+      },
+      "created": "Archetype created with identifier {{ param }}",
+      "updated": "Archetype updated with identifier {{ param }}",
+      "deleted": "Archetype deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete archetype {{ id }}?"
+      },
+      "detail": {
+        "title": "Archetype"
+      },
+      "id": "ID",
+      "codigo": "Code",
+      "posicion": "Position",
+      "nombreEs": "Name (Spanish)",
+      "nombreEn": "Name (English)",
+      "pesoAparicion": "Spawn weight",
+      "alturaMinCm": "Min height (cm)",
+      "alturaMaxCm": "Max height (cm)",
+      "pesoMinKg": "Min weight (kg)",
+      "pesoMaxKg": "Max weight (kg)",
+      "pesoTiroExt": "Outside shooting",
+      "pesoTiroInt": "Inside scoring",
+      "pesoPase": "Passing",
+      "pesoDefensa": "Defense",
+      "pesoRebote": "Rebounding",
+      "pesoFisico": "Physique",
+      "activo": "Active"
+    }
+  }
+}
